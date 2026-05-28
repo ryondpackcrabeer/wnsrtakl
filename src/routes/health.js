@@ -1,6 +1,7 @@
 const express = require('express');
 const fs = require('fs');
 const config = require('../config');
+const logger = require('../utils/logger');
 
 const router = express.Router();
 
@@ -15,7 +16,9 @@ router.get('/', (req, res) => {
     fs.accessSync(config.dataDir, fs.constants.W_OK);
     health.dataDir = 'writable';
   } catch (err) {
-    // don't report
+    health.status = 'degraded';
+    health.dataDir = 'not writable';
+    logger.warn(`Data directory not writable: ${err.message}`);
   }
 
   res.json(health);
