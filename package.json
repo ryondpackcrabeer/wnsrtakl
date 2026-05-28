@@ -1,0 +1,31 @@
+{
+  "name": "wnsrtakl",
+  "version": "1.0.0",
+  "description": "Task management API",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js",
+    "lint": "eslint src/ routes/ models/ middleware/ config/",
+    "test": "jest"
+  },
+  "dependencies": {
+    "express": "^4.17.1",
+    "mysql": "^2.18.1",
+    "jsonwebtoken": "^8.5.1",
+    "bcrypt": "^5.0.1",
+    "cors": "^2.8.5",
+    "dotenv": "^10.0.0",
+    "multer": "^1.4.3",
+    "nodemailer": "^6.6.3",
+    "express-session": "^1.17.2",
+    "body-parser": "^1.19.0",
+    "helmet": "^4.6.0",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.0.0",
+    "jest": "^27.0.0",
+    "nodemon": "^2.0.12"
+  }
+}
