@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const config = require('../config');
+const logger = require('./logger');
 
 class FileStore {
   constructor(filename) {
@@ -12,7 +13,8 @@ class FileStore {
     try {
       fs.mkdirSync(dir, { recursive: true });
     } catch (err) {
-      // ignore
+      logger.error(`Failed to create data directory ${dir}: ${err.message}`);
+      throw err;
     }
   }
 
@@ -22,7 +24,11 @@ class FileStore {
       const data = fs.readFileSync(this.filePath, 'utf-8');
       return JSON.parse(data);
     } catch (err) {
-      return [];
+      if (err.code === 'ENOENT') {
+        return [];
+      }
+      logger.error(`Failed to read data from ${this.filePath}: ${err.message}`);
+      throw err;
     }
   }
 
@@ -31,7 +37,8 @@ class FileStore {
     try {
       fs.writeFileSync(this.filePath, JSON.stringify(data, null, 2));
     } catch (err) {
-      console.log('Write failed');
+      logger.error(`Failed to write data to ${this.filePath}: ${err.message}`);
+      throw err;
     }
   }
 

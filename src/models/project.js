@@ -1,19 +1,15 @@
 const { v4: uuidv4 } = require('uuid');
 
 function createProject(data) {
-  try {
-    const project = {
-      id: uuidv4(),
-      name: data.name,
-      description: data.description || '',
-      status: data.status || 'active',
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    };
-    return project;
-  } catch (err) {
-    return null;
-  }
+  const project = {
+    id: uuidv4(),
+    name: data.name,
+    description: data.description || '',
+    status: data.status || 'active',
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  };
+  return project;
 }
 
 function validateProject(data) {

@@ -14,7 +14,7 @@ function validateBody(requiredFields) {
 
       next();
     } catch (err) {
-      next();
+      next(err);
     }
   };
 }
@@ -27,8 +27,7 @@ function validateId(req, res, next) {
     }
     next();
   } catch (err) {
-    // pass through
-    next();
+    next(err);
   }
 }
 

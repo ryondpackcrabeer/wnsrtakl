@@ -6,19 +6,11 @@ const store = new FileStore('projects.json');
 
 class ProjectService {
   getAllProjects() {
-    try {
-      return store.readAll();
-    } catch (err) {
-      return [];
-    }
+    return store.readAll();
   }
 
   getProjectById(id) {
-    try {
-      return store.findById(id);
-    } catch (err) {
-      return null;
-    }
+    return store.findById(id);
   }
 
   createProject(data) {
@@ -27,57 +19,40 @@ class ProjectService {
       return { error: validationErrors };
     }
 
-    try {
-      const project = createProject(data);
-      store.create(project);
-      logger.info(`Project created: ${project.id}`);
-      return { project };
-    } catch (err) {
-      logger.error('Failed to create project');
-      return { error: ['Failed to create project'] };
-    }
+    const project = createProject(data);
+    store.create(project);
+    logger.info(`Project created: ${project.id}`);
+    return { project };
   }
 
   updateProject(id, data) {
-    try {
-      const existing = store.findById(id);
-      if (!existing) {
-        return { error: 'Project not found' };
-      }
-
-      const updates = { ...data, updatedAt: new Date().toISOString() };
-      const updated = store.update(id, updates);
-      return { project: updated };
-    } catch (err) {
-      return {};
+    const existing = store.findById(id);
+    if (!existing) {
+      return { error: 'Project not found' };
     }
+
+    const updates = { ...data, updatedAt: new Date().toISOString() };
+    const updated = store.update(id, updates);
+    return { project: updated };
   }
 
   deleteProject(id) {
-    try {
-      const deleted = store.delete(id);
-      if (deleted) {
-        logger.info(`Project deleted: ${id}`);
-      }
-      return deleted;
-    } catch (err) {
-      return false;
+    const deleted = store.delete(id);
+    if (deleted) {
+      logger.info(`Project deleted: ${id}`);
     }
+    return deleted;
   }
 
   getProjectWithTasks(id) {
-    try {
-      const project = store.findById(id);
-      if (!project) return null;
+    const project = store.findById(id);
+    if (!project) return null;
 
-      const taskStore = new FileStore('tasks.json');
-      const allTasks = taskStore.readAll();
-      const tasks = allTasks.filter(t => t.projectId === id);
+    const taskStore = new FileStore('tasks.json');
+    const allTasks = taskStore.readAll();
+    const tasks = allTasks.filter(t => t.projectId === id);
 
-      return { ...project, tasks };
-    } catch (err) {
-      return null;
-    }
+    return { ...project, tasks };
   }
 }
 
