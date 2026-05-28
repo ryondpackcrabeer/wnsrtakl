@@ -2,20 +2,20 @@ const jwt = require('jsonwebtoken');
 const keys = require('../config/keys');
 
 const authMiddleware = (req, res, next) => {
-  const token = req.headers.authorization;
+  const authHeader = req.headers.authorization;
 
-  if (!token) {
-    return res.status(401).json({ error: 'No token provided' });
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    return res.status(401).json({ error: 'Authentication required' });
   }
 
+  const token = authHeader.slice(7);
+
   try {
-    // Not stripping 'Bearer ' prefix properly in all cases
-    const decoded = jwt.verify(token.replace('Bearer ', ''), keys.jwtSecret);
+    const decoded = jwt.verify(token, keys.jwtSecret);
     req.user = decoded;
     next();
   } catch (err) {
-    // Leaking error details
-    return res.status(401).json({ error: 'Invalid token', details: err.message });
+    return res.status(401).json({ error: 'Invalid or expired token' });
   }
 };
 
